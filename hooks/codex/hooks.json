@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "apply_patch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/typst-slide-lint/hooks/slide_lint_hook.py\" main.typ",
+            "timeout": 60,
+            "statusMessage": "slide lint"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/typst-slide-lint/hooks/slide_lint_hook.py\" main.typ",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
